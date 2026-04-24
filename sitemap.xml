@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://cheat.xsanye.cn/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://cheat.xsanye.cn/?cat=css</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cheat.xsanye.cn/?cat=docker</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cheat.xsanye.cn/?cat=git</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cheat.xsanye.cn/?cat=http</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cheat.xsanye.cn/?cat=redis</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cheat.xsanye.cn/?cat=regex</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://cheat.xsanye.cn/?cat=sql</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://cheat.xsanye.cn/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<url><loc>https://cheat.xsanye.cn/#/category/css</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://cheat.xsanye.cn/#/category/docker</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://cheat.xsanye.cn/#/category/git</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://cheat.xsanye.cn/#/category/http</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://cheat.xsanye.cn/#/category/redis</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://cheat.xsanye.cn/#/category/regex</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+<url><loc>https://cheat.xsanye.cn/#/category/sql</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

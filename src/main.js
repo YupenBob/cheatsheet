@@ -1,10 +1,36 @@
+// ===== Hash Routing =====
+const VALID_CATEGORIES = ['css', 'docker', 'git', 'http', 'redis', 'regex', 'sql'];
+
+function getCategoryFromHash() {
+  const hash = window.location.hash;
+  const match = hash.match(/^#\/category\/(\w+)$/);
+  if (match && VALID_CATEGORIES.includes(match[1])) {
+    return match[1];
+  }
+  return 'all';
+}
+
+function syncTabUI(category) {
+  document.querySelectorAll('.tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.category === category);
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const searchInput = document.getElementById('searchInput');
   const tabs = document.querySelectorAll('.tab');
   const cards = document.querySelectorAll('.cheatsheet-card');
   const cheatItems = document.querySelectorAll('.cheat-item');
 
-  let activeCategory = 'all';
+  let activeCategory = getCategoryFromHash();
+  syncTabUI(activeCategory);
+
+  // Apply initial hash category
+  if (activeCategory !== 'all') {
+    cards.forEach(card => {
+      card.classList.toggle('hidden', card.dataset.category !== activeCategory);
+    });
+  }
 
   // Tab switching
   tabs.forEach(tab => {
@@ -20,6 +46,13 @@ document.addEventListener('DOMContentLoaded', () => {
         cards.forEach(card => {
           card.classList.toggle('hidden', card.dataset.category !== activeCategory);
         });
+      }
+
+      // Update hash
+      if (activeCategory === 'all') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      } else {
+        history.replaceState(null, '', `#/category/${activeCategory}`);
       }
 
       // Re-filter search if there's a search term
@@ -108,6 +141,21 @@ document.addEventListener('DOMContentLoaded', () => {
       document.querySelector('.tab[data-category="all"]').classList.add('active');
       activeCategory = 'all';
       cards.forEach(card => card.classList.remove('hidden'));
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  });
+
+  // Hash change listener
+  window.addEventListener('hashchange', () => {
+    const cat = getCategoryFromHash();
+    activeCategory = cat;
+    syncTabUI(cat);
+    if (activeCategory === 'all') {
+      cards.forEach(card => card.classList.remove('hidden'));
+    } else {
+      cards.forEach(card => {
+        card.classList.toggle('hidden', card.dataset.category !== activeCategory);
+      });
     }
   });
 });
